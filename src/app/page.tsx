@@ -6,6 +6,8 @@ import FaqSection from "@/components/FaqSection";
 import CtaSection from "@/components/CtaSection";
 import Footer from "@/components/Footer";
 import WhoWeAre from "@/components/WhoWeAre";
+import CaseStudies from "@/components/CaseStudies";
+import ProcessPath from "@/components/ProcessPath";
 
 export default function Home() {
   return (
@@ -15,6 +17,8 @@ export default function Home() {
       <HomeHero />
       <WhoWeAre />
       <ServicesSection />
+      <CaseStudies />
+      <ProcessPath />
       <TechStack />
       <FaqSection />
       <CtaSection />
