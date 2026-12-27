@@ -5,6 +5,7 @@ import TechStack from "@/components/TechStack";
 import FaqSection from "@/components/FaqSection";
 import CtaSection from "@/components/CtaSection";
 import Footer from "@/components/Footer";
+import WhoWeAre from "@/components/WhoWeAre";
 
 export default function Home() {
   return (
@@ -12,6 +13,7 @@ export default function Home() {
       <div className="bg-particle absolute inset-0 pointer-events-none -z-10" />
       <Navbar />
       <HomeHero />
+      <WhoWeAre />
       <ServicesSection />
       <TechStack />
       <FaqSection />

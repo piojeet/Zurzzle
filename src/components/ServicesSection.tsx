@@ -125,7 +125,7 @@ export default function Services() {
   }, []);
 
   return (
-    <section className="py-[120px] text-[#0e0f11] max-[900px]:py-[60px] md:px-14 px-4">
+    <section className="pb-[120px] text-[#0e0f11] max-[900px]:py-[60px] md:px-14 px-4">
       <div className="mx-auto max-w-[1440px]">
         <span
           className={`${mono} inline-flex items-center gap-2 rounded-full bg-overlay py-[7px] pl-2.5 pr-3.5`}

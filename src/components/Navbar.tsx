@@ -100,12 +100,31 @@ export default function Navbar() {
             <span className="absolute -bottom-1 w-0 h-0.5 group-hover:w-full bg-lime transition-all duration-300" />
             Why Choose Us
           </Link>
-          <Link
-            href="/pages/contacts"
-            className="text-sm font-medium text-zinc-700 hover:text-zinc-950 py-2.5 px-5 bg-surface rounded-full hover:bg-lime transition-all duration-300"
-          >
-            Contacts
-          </Link>
+          <Link href="/pages/contacts" className="group flex py-2 items-center gap-3 justify-between rounded-full bg-surface px-5.5 text-base text-black transition-transform hover:-translate-y-0.5">
+              Contact Us
+              <span className="grid size-7 place-items-center rounded-full bg-black text-white">
+                <svg
+          width='9'
+          height='9'
+          viewBox="0 0 11 11"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+        >
+          <g fill="currentColor">
+            <path d="M6.39994 0H4.2666V2.13333H6.39994V0Z" />
+            <path d="M8.53324 0H6.3999V2.13333H8.53324V0Z" />
+            <path d="M10.6668 0H8.53345V2.13333H10.6668V0Z" />
+            <path d="M10.6668 2.1333H8.53345V4.26663H10.6668V2.1333Z" />
+            <path d="M10.6668 4.26672H8.53345V6.40006H10.6668V4.26672Z" />
+            <path d="M8.53324 2.1333H6.3999V4.26663H8.53324V2.1333Z" />
+            <path d="M6.39994 4.26672H4.2666V6.40006H6.39994V4.26672Z" />
+            <path d="M4.26639 6.40002H2.13306V8.53336H4.26639V6.40002Z" />
+            <path d="M2.13333 8.53333H0V10.6667H2.13333V8.53333Z" />
+          </g>
+        </svg>
+              </span>
+            </Link>
         </div>
       </div>
 
