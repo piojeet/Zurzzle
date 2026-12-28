@@ -69,8 +69,8 @@ export default function ProcessPath() {
   );
 
   return (
-    <section ref={root} className="font-['Segoe_UI',system-ui,sans-serif] antialiased py-12">
-      <svg viewBox="0 -30 1440 870" className="h-screen w-full max-md:hidden" role="img" aria-label={`From first idea to a finished product: ${steps.map((s) => s.title).join(", ")}`}>
+    <section ref={root} className="font-['Segoe_UI',system-ui,sans-serif] antialiased py-14">
+      <svg viewBox="0 -30 1440 870" className="h-[90dvh] w-full max-md:hidden" role="img" aria-label={`From first idea to a finished product: ${steps.map((s) => s.title).join(", ")}`}>
         <g fill="#000" fontSize="52" fontWeight="600" letterSpacing="-2">
           <text x="264" y="40">From first idea</text>
           <text x="264" y="89">to a finished</text>
@@ -99,14 +99,14 @@ export default function ProcessPath() {
         <circle className="head" r="6.5" fill="#d7f000" stroke="#000" strokeWidth="1.5" opacity="0" style={{ filter: "drop-shadow(0 0 7px #d7f000)" }} />
 
         <g textAnchor="middle" fill="#000">
-          <text x="704" y="683" fontSize="5" letterSpacing="2" fill="#000">GOT AN IDEA?</text>
+          <text x="704" y="683" fontSize="8" letterSpacing="2" fill="#000">GOT AN IDEA?</text>
           <g fontSize="42" fontWeight="600" letterSpacing="-1.5">
             <text x="704" y="728">Let’s turn it into</text>
             <text x="704" y="769">something real.</text>
           </g>
           <a href="#contact">
-            <rect x="654" y="786" width="100" height="25" rx="12.5" fill="#d7f000" />
-            <text x="704" y="802" fontSize="10">Start a project</text>
+            <rect x="654" y="796" width="100" height="25" rx="12.5" fill="#d7f000" />
+            <text x="704" y="812" fontSize="10">Start a project</text>
           </a>
         </g>
       </svg>

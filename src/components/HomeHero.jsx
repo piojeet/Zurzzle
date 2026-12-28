@@ -1,5 +1,6 @@
 import CtaButton from "@/components/CtaButton";
-import OrbScene from "@/components/OrbScene";
+import OrbScene from "@/components/OrbScene/OrbScene";
+import CubeCluster from "@/components/CubeCluster";
 
 export default function HomeHero() {
   return (
@@ -29,8 +30,8 @@ export default function HomeHero() {
         <div className="">
           <div className="max-w-[600px] aspect-square w-full space-y-6 lg:ml-auto mx-auto lg:mx-0">
             {/* <div className="bg-lime h-[250px] w-full rounded-lg">img</div> */}
-            
-            <OrbScene />
+            <CubeCluster />
+            {/* <OrbScene /> */}
           </div>
         </div>
       </div>
