@@ -1,5 +1,12 @@
-import type { ReactNode } from "react";
+﻿"use client";
+
+import { useRef, type ReactNode } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import CtaButton from "@/components/CtaButton";
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 type Faq = {
   q: [string, string];
@@ -94,7 +101,7 @@ function CallCard() {
         We look at your site, socials and ads live, and you <Br />
         keep the plan either way.
       </p>
-      <CtaButton href="#" className="mb-[18px] mt-7" />
+      <CtaButton data-magnetic href="#" className="mb-[18px] mt-7" />
       <p className="text-sm leading-5 text-[#c9c9c9]">
         Or write to{" "}
         <a
@@ -136,15 +143,51 @@ function FaqItem({ faq, index }: { faq: Faq; index: number }) {
 }
 
 export default function FaqSection() {
+  const section = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const q = gsap.utils.selector(section);
+        const heading = q("[data-faq-heading]");
+        const callCard = q("[data-faq-call]");
+        const items = q("[data-faq-item]");
+
+        gsap.set([heading, callCard, items], { y: 28, opacity: 0 });
+
+        gsap
+          .timeline({
+            defaults: { ease: "power3.out" },
+            scrollTrigger: {
+              trigger: section.current,
+              start: "top 72%",
+              once: true,
+            },
+          })
+          .to(heading, { y: 0, opacity: 1, duration: 0.75 })
+          .to(callCard, { y: 0, opacity: 1, duration: 0.75 }, "-=0.45")
+          .to(items, {
+            y: 0,
+            opacity: 1,
+            duration: 0.55,
+            stagger: 0.09,
+          }, "-=0.55");
+      });
+    },
+    { scope: section }
+  );
+
   return (
-    <section className="font-['Geist',sans-serif] text-[#0e0e0e] antialiased [interpolate-size:allow-keywords] pb-14 md:px-14 px-4 md:pb-32">
+    <section ref={section} className="font-['Geist',sans-serif] text-[#0e0e0e] antialiased [interpolate-size:allow-keywords] pb-14 md:px-14 px-4 md:pb-32">
       <link
         rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono&display=swap"
       />
 
       <div className="mx-auto grid max-w-[1440px] grid-cols-[440px_minmax(0,616px)] justify-between max-xl:max-w-[700px] max-xl:grid-cols-1 max-xl:gap-5">
-        <div>
+        <div data-faq-heading>
           <span
             className={`${mono} inline-flex h-[30px] items-center gap-2 rounded-full bg-overlay pl-2.5 pr-[13px] text-xs`}
           >
@@ -155,12 +198,16 @@ export default function FaqSection() {
             Questions <br />
             answered.
           </h2>
-          <CallCard />
+          <div data-faq-call>
+            <CallCard />
+          </div>
         </div>
 
         <div className="relative mt-[47px] pl-[33px] before:absolute before:bottom-0 before:-left-px before:-top-px before:w-0.5 before:bg-[#dedfd3] max-sm:pl-6">
           {faqs.map((faq, i) => (
-            <FaqItem key={faq.q.join("-")} faq={faq} index={i} />
+            <div data-faq-item key={faq.q.join("-")}>
+              <FaqItem faq={faq} index={i} />
+            </div>
           ))}
         </div>
       </div>

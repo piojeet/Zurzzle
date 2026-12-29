@@ -1,6 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 type Service = {
   title: string;
@@ -114,6 +119,41 @@ export default function Services() {
   const [active, setActive] = useState(services.length - 1);
   const [paused, setPaused] = useState(false);
   const [isDesktop, setIsDesktop] = useState(false);
+  const section = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const q = gsap.utils.selector(section);
+        const badge = q("[data-services-badge]");
+        const heading = q("[data-services-heading]");
+        const cards = q("[data-service-card]");
+
+        gsap.set([badge, heading, cards], { y: 32, opacity: 0 });
+
+        gsap
+          .timeline({
+            defaults: { ease: "power3.out" },
+            scrollTrigger: {
+              trigger: section.current,
+              start: "top 72%",
+              once: true,
+            },
+          })
+          .to(badge, { y: 0, opacity: 1, duration: 0.55 })
+          .to(heading, { y: 0, opacity: 1, duration: 0.85 }, "-=0.25")
+          .to(cards, {
+            y: 0,
+            opacity: 1,
+            duration: 0.75,
+            stagger: 0.09,
+          }, "-=0.45");
+      });
+    },
+    { scope: section }
+  );
 
   useEffect(() => {
     const media = window.matchMedia("(min-width: 901px)");
@@ -125,16 +165,17 @@ export default function Services() {
   }, []);
 
   return (
-    <section className="pb-[120px] text-[#0e0f11] max-[900px]:py-[60px] md:px-14 px-4">
+    <section ref={section} className="pb-[120px] text-[#0e0f11] max-[900px]:py-[60px] md:px-14 px-4">
       <div className="mx-auto max-w-[1440px]">
         <span
+          data-services-badge
           className={`${mono} inline-flex items-center gap-2 rounded-full bg-overlay py-[7px] pl-2.5 pr-3.5`}
         >
           <span className="size-[9px] rounded-full bg-[#1e1e1e]" />
           (02) Services
         </span>
 
-        <div className="mb-20 mt-[22px] grid grid-cols-[1fr_400px] items-center gap-[30px] max-[900px]:mb-10 max-[900px]:grid-cols-1">
+        <div data-services-heading className="mb-20 mt-[22px] grid grid-cols-[1fr_400px] items-center gap-[30px] max-[900px]:mb-10 max-[900px]:grid-cols-1">
           <h2 className="text-[clamp(34px,4.1vw,60px)] font-semibold leading-[1.2] tracking-tight">
             From idea to scale.
             <br />
@@ -157,6 +198,7 @@ export default function Services() {
             const open = active === i;
             return (
               <article
+                data-service-card
                 key={s.title}
                 className={`relative basis-[92px] shrink-0 overflow-hidden rounded-[22px] border transition-all duration-600 ease-[cubic-bezier(.7,0,.2,1)] motion-reduce:transition-none max-[900px]:w-full max-[900px]:basis-auto ${
                   open
@@ -229,6 +271,7 @@ export default function Services() {
                       ))}
                     </ul>
                     <a
+                    data-magnetic
                       href="#"
                       className={`group mt-auto flex h-14 items-center gap-[22px] rounded-full pl-[23px] pr-[22px] max-[900px]:mt-6 ${
                         i === 0 || i === 3

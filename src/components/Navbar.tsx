@@ -100,7 +100,7 @@ export default function Navbar() {
             <span className="absolute -bottom-1 w-0 h-0.5 group-hover:w-full bg-lime transition-all duration-300" />
             Why Choose Us
           </Link>
-          <Link href="/pages/contacts" className="group flex py-2 items-center gap-3 justify-between rounded-full bg-surface px-5.5 text-base text-black transition-transform hover:-translate-y-0.5">
+          <Link href="/pages/contacts" className="group flex py-2 items-center gap-3 justify-between rounded-full bg-surface px-5.5 text-base text-black transition-transform hover:-translate-y-0.5" data-magnetic>
               Contact Us
               <span className="grid size-7 place-items-center rounded-full bg-black text-white">
                 <svg

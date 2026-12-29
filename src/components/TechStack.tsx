@@ -1,3 +1,9 @@
+"use client";
+
+import { useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import type { IconType } from "react-icons";
 import { FaJava } from "react-icons/fa6";
 import { TbApi } from "react-icons/tb";
@@ -7,6 +13,8 @@ import {
   SiPostgresql, SiMysql, SiRedis, SiDocker, SiKubernetes, SiGooglecloud,
   SiGithubactions, SiFlutter, SiSwift, SiKotlin, SiExpo,
 } from "react-icons/si";
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 type Item = [name: string, Icon: IconType];
 type Group = { title: string; items: Item[] };
@@ -53,15 +61,56 @@ const tabs: { id: string; label: string; panel: string; tab: string; groups: Gro
 ];
 
 export default function TechStack() {
+  const section = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const q = gsap.utils.selector(section);
+        const heading = q("[data-tech-heading]");
+        const tabs = q("[data-tech-tab]");
+        const panels = q("[data-tech-panel]");
+        const activePanel = panels.find((panel) => getComputedStyle(panel).display !== "none");
+        const cards = activePanel
+          ? Array.from(activePanel.querySelectorAll<HTMLElement>("[data-tech-card]"))
+          : [];
+
+        gsap.set([heading, tabs, panels, cards], { y: 28, opacity: 0 });
+
+        gsap
+          .timeline({
+            defaults: { ease: "power3.out" },
+            scrollTrigger: {
+              trigger: section.current,
+              start: "top 72%",
+              once: true,
+            },
+          })
+          .to(heading, { y: 0, opacity: 1, duration: 0.75 })
+          .to(tabs, { y: 0, opacity: 1, duration: 0.55, stagger: 0.07 }, "-=0.35")
+          .to(panels, { y: 0, opacity: 1, duration: 0.8 }, "-=0.3")
+          .to(cards, {
+            y: 0,
+            opacity: 1,
+            duration: 0.55,
+            stagger: 0.07,
+          }, "-=0.5");
+      });
+    },
+    { scope: section }
+  );
+
   return (
-    <section className="pb-14 md:px-14 px-4 md:pb-32">
+    <section ref={section} className="pb-14 md:px-14 px-4 md:pb-32">
       <div className="mx-auto max-w-[1440px]">
-        <div className="border-b border-neutral-200 pb-8 text-center md:h-[159px] md:pb-0">
-        <p className="inline-flex h-[30px] items-center gap-2 rounded-full bg-overlay pr-3.5 pl-2.5 font-mono text-xs tracking-wider uppercase motion-safe:animate-up">
+        <div data-tech-heading className="border-b border-neutral-200 pb-8 text-center md:h-[159px] md:pb-0">
+        <p className="inline-flex h-[30px] items-center gap-2 rounded-full bg-overlay pr-3.5 pl-2.5 font-mono text-xs tracking-wider uppercase">
           <span className="size-2.5 rounded-full bg-neutral-800" />
           (03) Technologies we use
         </p>
-        <h2 className="mt-4.25 leading-12 font-semibold tracking-tight motion-safe:animate-up motion-safe:[animation-delay:100ms] text-[clamp(34px,4.1vw,60px)] md:leading-17.5">
+        <h2 className="mt-4.25 leading-12 font-semibold tracking-tight text-[clamp(34px,4.1vw,60px)] md:leading-17.5">
           Technology stack
         </h2>
       </div>
@@ -75,20 +124,20 @@ export default function TechStack() {
           {/* sliding black line */}
           <span className="absolute top-16 left-0 hidden h-[29px] w-1 bg-black transition-transform duration-300 group-has-[#cloud:checked]:translate-y-[74px] group-has-[#db:checked]:translate-y-[37px] group-has-[#mobile:checked]:translate-y-[111px] motion-reduce:transition-none md:block" />
           {tabs.map((t) => (
-            <label key={t.id} htmlFor={t.id} className={`h-[29px] shrink-0 cursor-pointer border-l-4 border-transparent font-semibold leading-[29px] whitespace-nowrap text-neutral-500 transition-all hover:text-black motion-reduce:transition-none ${t.tab}`}>
+            <label data-tech-tab key={t.id} htmlFor={t.id} className={`h-[29px] shrink-0 cursor-pointer border-l-4 border-transparent font-semibold leading-[29px] whitespace-nowrap text-neutral-500 transition-all hover:text-black motion-reduce:transition-none ${t.tab}`}>
               {t.label}
             </label>
           ))}
         </nav>
 
         {tabs.map((t) => (
-          <div key={t.id} className={`hidden space-y-16 pt-3 md:col-start-2 md:row-start-1 md:min-h-[694px] md:pt-16 md:pl-8 lg:pl-[115px] ${t.panel}`}>
+          <div data-tech-panel key={t.id} className={`hidden space-y-16 pt-3 md:col-start-2 md:row-start-1 md:min-h-[694px] md:pt-16 md:pl-8 lg:pl-[115px] ${t.panel}`}>
             {t.groups.map((g, gi) => (
               <div key={g.title}>
-                <h3 className="mb-[26px] text-[clamp(24px,3.5vw,36px)] font-semibold tracking-tight motion-safe:animate-up">{g.title}</h3>
+                <h3 className="mb-[26px] text-[clamp(24px,3.5vw,36px)] font-semibold tracking-tight">{g.title}</h3>
                 <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
                   {g.items.map(([name, Icon], i) => (
-                    <li key={name} style={{ animationDelay: `${gi * 300 + i * 60}ms` }} className="group/card flex h-20 items-center justify-between gap-3 rounded-2xl bg-[#F3F3F3] pr-[23px] pl-[31px] transition-[translate,background-color,color] duration-300 hover:-translate-y-1 hover:bg-black hover:text-white motion-safe:animate-up motion-reduce:transition-none border border-black">
+                    <li data-tech-card key={name} className="group/card flex h-20 items-center justify-between gap-3 rounded-2xl bg-[#F3F3F3] pr-[23px] pl-[31px] transition-[translate,background-color,color] duration-300 hover:-translate-y-1 hover:bg-black hover:text-white motion-reduce:transition-none border border-black">
                       <Icon aria-hidden className="size-[50px] shrink-0 transition-[scale,rotate] duration-300 group-hover/card:scale-110 group-hover/card:-rotate-6 motion-reduce:transition-none" />
                       <span className="text-right font-mono text-xs tracking-wider uppercase">[{name}]</span>
                     </li>

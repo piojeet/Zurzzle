@@ -53,6 +53,29 @@ export default function ProcessPath() {
       };
 
       const mm = gsap.matchMedia();
+
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const q = gsap.utils.selector(root);
+        const intro = q("[data-process-intro]");
+        const labels = q("[data-process-label]");
+        const mobileContent = q("[data-process-mobile]");
+
+        gsap.set([intro, labels, mobileContent], { y: 24, opacity: 0 });
+
+        gsap
+          .timeline({
+            defaults: { ease: "power3.out" },
+            scrollTrigger: {
+              trigger: root.current,
+              start: "top 72%",
+              once: true,
+            },
+          })
+          .to(intro, { y: 0, opacity: 1, duration: 0.75 })
+          .to(labels, { y: 0, opacity: 1, duration: 0.65, stagger: 0.08 }, "-=0.45")
+          .to(mobileContent, { y: 0, opacity: 1, duration: 0.75 }, "-=0.45");
+      });
+
       mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
         const state = { p: 0 };
         draw(0);
@@ -69,9 +92,9 @@ export default function ProcessPath() {
   );
 
   return (
-    <section ref={root} className="font-['Segoe_UI',system-ui,sans-serif] antialiased py-14">
+    <section ref={root} className="font-['Segoe_UI',system-ui,sans-serif] antialiased md:py-14 pb-14">
       <svg viewBox="0 -30 1440 870" className="h-[90dvh] w-full max-md:hidden" role="img" aria-label={`From first idea to a finished product: ${steps.map((s) => s.title).join(", ")}`}>
-        <g fill="#000" fontSize="52" fontWeight="600" letterSpacing="-2">
+        <g data-process-intro fill="#000" fontSize="52" fontWeight="600" letterSpacing="-2">
           <text x="264" y="40">From first idea</text>
           <text x="264" y="89">to a finished</text>
           <text x="264" y="138">product.</text>
@@ -83,7 +106,7 @@ export default function ProcessPath() {
         {steps.map((s, i) => (
           <g key={s.title}>
             <circle data-point={s.ring.join(",")} cx={s.ring[0]} cy={s.ring[1]} r="4.5" fill="#000" stroke="#d7f000" strokeWidth="1.8" />
-            <g data-point={s.dot.join(",")} textAnchor={s.end ? "end" : "start"}>
+            <g data-process-label data-point={s.dot.join(",")} textAnchor={s.end ? "end" : "start"}>
               <circle cx={s.dot[0]} cy={s.dot[1]} r="3.5" fill="#d7f000" />
               <g className="label">
               <text x={s.x} y={s.y} fontSize="6" letterSpacing="1" fill="#999">0{i + 1}</text>
@@ -104,14 +127,14 @@ export default function ProcessPath() {
             <text x="704" y="728">Let’s turn it into</text>
             <text x="704" y="769">something real.</text>
           </g>
-          <a href="#contact">
+          <a data-magnetic href="#contact">
             <rect x="654" y="796" width="100" height="25" rx="12.5" fill="#d7f000" />
             <text x="704" y="812" fontSize="10">Start a project</text>
           </a>
         </g>
       </svg>
 
-      <div className="px-6 py-[clamp(20px,7vh,120px)] md:hidden">
+      <div data-process-mobile className="px-6 md:py-[clamp(20px,7vh,120px)] pb-8 md:hidden">
         <h2 className="text-4xl font-semibold leading-tight">From first idea to a finished product.</h2>
         <ol className="mt-10 space-y-8 border-l border-[#d7f000] pl-6">
           {steps.map((s) => (

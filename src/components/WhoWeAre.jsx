@@ -1,21 +1,67 @@
+﻿"use client";
+
+import { useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
+
 export default function WhoWeAre() {
+  const section = useRef(null);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const q = gsap.utils.selector(section);
+        const badge = q("[data-who-badge]");
+        const heading = q("[data-who-heading]");
+        const image = q("[data-who-image]");
+        const copy = q("[data-who-copy]");
+
+        gsap.set([badge, heading, image, copy], {
+          y: 32,
+          opacity: 0,
+        });
+
+        gsap
+          .timeline({
+            defaults: { ease: "power3.out" },
+            scrollTrigger: {
+              trigger: section.current,
+              start: "top 72%",
+              once: true,
+            },
+          })
+          .to(badge, { y: 0, opacity: 1, duration: 0.55 })
+          .to(heading, { y: 0, opacity: 1, duration: 0.85 }, "-=0.25")
+          .to(image, { y: 0, opacity: 1, duration: 0.95 }, "-=0.55")
+          .to(copy, { y: 0, opacity: 1, duration: 0.75 }, "-=0.75");
+      });
+    },
+    { scope: section }
+  );
+
   return (
-    <section className="font-['Geist',sans-serif] text-[#0e0e0e] antialiased md:px-14 px-4">
+    <section ref={section} className="overflow-clip font-['Geist',sans-serif] text-[#0e0e0e] antialiased md:px-14 px-4">
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&family=Geist+Mono&display=swap" />
 
       <div className="mx-auto max-w-[1440px] pb-[117px] pt-[115px] max-lg:py-16 max-sm:py-12">
-        <span className="inline-flex h-[30px] items-center gap-2 rounded-full bg-overlay pl-2.5 pr-[13px] font-['Geist_Mono',monospace] text-xs tracking-[.06em]">
+        <span data-who-badge className="inline-flex h-[30px] items-center gap-2 rounded-full bg-overlay pl-2.5 pr-[13px] font-['Geist_Mono',monospace] text-xs tracking-[.06em]">
           <span className="size-[9px] rounded-full bg-[#1c1c1c]" />
           (02) WHO WE ARE
         </span>
 
-        <h2 className="mt-[17px] text-[clamp(34px,4.1vw,60px)] font-semibold leading-[72px] tracking-[-.01em]  max-lg:leading-[58px] max-sm:leading-[42px]">
+        <h2 data-who-heading className="mt-[17px] text-[clamp(34px,4.1vw,60px)] font-semibold leading-[72px] tracking-[-.01em]  max-lg:leading-[58px] max-sm:leading-[42px]">
           A software development company Where <br className="max-xl:hidden" />
           people make the decisions.
         </h2>
 
         <div className="mt-[51px] grid grid-cols-[501fr_668fr] items-start gap-[31px] max-lg:grid-cols-1 max-sm:mt-8">
           <img
+            data-who-image
             src="/who-we-are.png"
             alt="Three people laughing together around laptops at a cafe"
             width="501"
@@ -23,7 +69,7 @@ export default function WhoWeAre() {
             className="aspect-[501/306] w-full rounded-3xl object-cover"
           />
 
-          <div className="pt-[13px] text-xl leading-[26px] text-[#3a3a3a] max-lg:pt-0 max-sm:text-[17px]">
+          <div data-who-copy className="pt-[13px] text-xl leading-[26px] text-[#3a3a3a] max-lg:pt-0 max-sm:text-[17px]">
             <p>
               <strong className="font-bold text-[#1a1a1a]">Zurzzle</strong> is a software development company in India. We design and build websites, custom software and AI tools for founders and growing businesses, at home and abroad. AI has made it quicker to produce code, layouts and content.
             </p>
@@ -31,7 +77,7 @@ export default function WhoWeAre() {
               Someone still has to work out what your customers need, what to build first and what to leave out. At Zurzzle, that someone is a person you can talk to.
             </p>
 
-            <a href="#" className="group mt-[30px] flex h-14 w-[173px] items-center justify-between rounded-full bg-[#1f1f1f] px-[22px] text-base text-white transition-transform hover:-translate-y-0.5">
+            <a data-magnetic href="#" className="group mt-[30px] flex h-14 w-[173px] items-center justify-between rounded-full bg-[#1f1f1f] px-[22px] text-base text-white transition-transform hover:-translate-y-0.5">
               Get Started
               <span className="grid size-8 place-items-center rounded-full bg-white text-black">
                 <svg

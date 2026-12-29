@@ -18,11 +18,12 @@ export default function CtaButton({
   className = "",
   variant = "default",
   iconSize = 11,
+  ...props
 }) {
   const variantClasses = variant === "hero"
     ? "w-fit gap-4 rounded-full py-2 pl-3.5 pr-3.5 text-[clamp(14px,2vw,20px)] md:gap-6 md:py-3 md:pl-5 md:pr-5"
     : "h-14 w-[180px] shrink-0 rounded-full pl-[22px] pr-[22px]";
-  const classes = `group flex cursor-pointer items-center justify-between bg-lime font-semibold text-black transition-transform hover:-translate-y-0.5 ${variantClasses} ${className}`;
+  const classes = `group! flex cursor-pointer items-center justify-between bg-lime font-semibold text-black transition-transform hover:-translate-y-0.5 ${variantClasses} ${className}`;
 
   const content = (
     <>
@@ -56,14 +57,14 @@ export default function CtaButton({
 
   if (href) {
     return (
-      <a href={href} className={classes}>
+      <a href={href} className={classes} {...props}>
         {content}
       </a>
     );
   }
 
   return (
-    <button type={type} onClick={onClick} className={classes}>
+    <button type={type} onClick={onClick} className={classes} {...props}>
       {content}
     </button>
   );
