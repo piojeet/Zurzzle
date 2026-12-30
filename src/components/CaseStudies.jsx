@@ -52,7 +52,7 @@ export default function CaseStudies() {
           }, "-=0.45");
       });
 
-      mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
+      mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
         const distance = () => Math.max(0, grid.current.offsetWidth - viewport.current.clientWidth);
         gsap.to(grid.current, {
           x: () => -distance(),
@@ -67,6 +67,8 @@ export default function CaseStudies() {
             invalidateOnRefresh: true,
           },
         });
+
+        return () => gsap.set(grid.current, { x: 0 });
       });
 
       document.fonts.ready.then(() => ScrollTrigger.refresh());
@@ -116,10 +118,10 @@ export default function CaseStudies() {
           </a>
         </div>
 
-        <div ref={viewport} className="min-h-0 flex-1 pb-6 md:overflow-x-auto md:motion-safe:overflow-clip">
-          <div ref={grid} className="flex flex-col gap-5 md:w-max md:flex-row md:gap-7 md:h-full">
+        <div ref={viewport} className="min-h-0 flex-1 pb-6 max-lg:overflow-visible lg:overflow-clip">
+          <div ref={grid} className="flex w-max gap-7 motion-safe:h-full max-lg:w-full max-lg:flex-col">
             {cases.map((c) => (
-              <article data-case-card key={c.id} className="flex h-full max-h-[632px] w-full shrink-0 flex-col rounded-3xl bg-[#f3f3f3] p-5 pb-9 max-sm:pb-5 group border border-[#333] md:w-[580px] md:max-w-[82vw]">
+              <article data-case-card key={c.id} className="flex h-full max-h-[632px] w-[580px] max-w-[82vw] shrink-0 flex-col rounded-3xl bg-[#f3f3f3] p-5 pb-9 max-sm:pb-5 group border border-[#333] max-lg:h-auto max-lg:max-h-none max-lg:w-full max-lg:max-w-none">
                 <div className="md:h-[400px] h-[180px] min-h-[80px] w-full shrink rounded-xl bg-[#3a3a39] overflow-hidden"><img src={c.image} alt={`${c.title} project preview`} className="object-cover w-full h-full group-hover:scale-105 transition-all duration-300" /></div>
                 <div className="shrink-0 px-4 pt-[clamp(16px,5vh,50px)] max-sm:px-1">
                   <p className="text-xs leading-4">{c.category}</p>

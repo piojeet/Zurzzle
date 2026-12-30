@@ -138,7 +138,7 @@ export default function ProcessPath() {
         <h2 className="text-4xl font-semibold leading-tight">From first idea to a finished product.</h2>
         <ol className="mt-10 space-y-8 border-l border-[#d7f000] pl-6">
           {steps.map((s) => (
-            <li key={s.title}>
+            <li key={s.title}>+
               <h3 className="text-xl font-bold">{s.title}</h3>
               <p className="mt-1 text-sm text-[#aaa]">{s.text.join(" ")}</p>
             </li>

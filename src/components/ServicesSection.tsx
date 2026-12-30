@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import Image from "next/image";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -69,6 +70,7 @@ const services: Service[] = [
       "Mobile App Design",
       "Web Design Services",
     ],
+    image: "/UIUX.png"
   },
 ];
 
@@ -245,7 +247,11 @@ export default function Services() {
                     −
                   </span>
 
-                  <div className="min-h-0 overflow-hidden rounded-[18px] bg-[#e0e1db] max-[900px]:h-[220px]" />
+                  <div className="min-h-0 overflow-hidden rounded-[18px] bg-[#e0e1db] max-[900px]:h-[220px]">
+                    {s.image && (
+                      <Image src={s.image} alt={s.title} width={332} height={220} className="object-cover w-full h-full" />
+                    )}
+                  </div>
 
                   <div className="flex min-h-0 flex-col items-start lg:pt-3">
                     <h3 className="md:text-4xl text-3xl font-semibold leading-[1.2]">

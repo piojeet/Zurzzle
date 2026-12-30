@@ -45,11 +45,11 @@ export default function HomeHero() {
   return (
     <div ref={hero} className="min-h-screen bg-black md:px-14 px-4 flex items-center pt-[120px] pb-12">
       <div className="max-w-[1440px] mx-auto h-full w-full flex flex-col-reverse lg:grid lg:grid-cols-2 grid-cols-1 gap-8">
-        <div>
+        <div className="flex flex-col justify-center">
           <div data-hero-item className="text-canvas uppercase border border-muted rounded-full py-2 px-4 w-fit mb-6 text-[clamp(12px,1.5vw,16px)]">
             HUMAN INTELLIGENCE MAKES THEM POSSIBLE
           </div>
-          <h1 data-hero-item className="text-[clamp(48px,5.5vw,80px)] leading-none text-white mb-6">
+          <h1 data-hero-item className="text-[clamp(48px,5.5vw,80px)] leading-none text-white mb-6 font-bold">
             Software & AI Solutions
           </h1>
           <div data-hero-item className="text-[clamp(20px,2.5vw,24px)] text-lime mb-6">
