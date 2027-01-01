@@ -92,15 +92,15 @@ export default function ProcessPath() {
   );
 
   return (
-    <section ref={root} className="font-['Segoe_UI',system-ui,sans-serif] antialiased md:py-14 pb-14">
+    <section ref={root} className="font-['Segoe_UI',system-ui,sans-serif] antialiased md:py-14 pb-14 bg-black text-white">
       <svg viewBox="0 -30 1440 870" className="h-[90dvh] w-full max-md:hidden" role="img" aria-label={`From first idea to a finished product: ${steps.map((s) => s.title).join(", ")}`}>
-        <g data-process-intro fill="#000" fontSize="52" fontWeight="600" letterSpacing="-2">
+        <g data-process-intro fill="#ffffff" fontSize="52" fontWeight="600" letterSpacing="-2">
           <text x="264" y="40">From first idea</text>
           <text x="264" y="89">to a finished</text>
           <text x="264" y="138">product.</text>
         </g>
 
-        <path d={PATH} fill="none" stroke="#000" strokeOpacity=".12" />
+        <path d={PATH} fill="none" stroke="#ffffff" strokeOpacity=".12" />
         <path className="line" d={PATH} pathLength="1" fill="none" stroke="#d7f000" strokeWidth="1.4" strokeDasharray="1 1" />
 
         {steps.map((s, i) => (
@@ -110,7 +110,7 @@ export default function ProcessPath() {
               <circle cx={s.dot[0]} cy={s.dot[1]} r="3.5" fill="#d7f000" />
               <g className="label">
               <text x={s.x} y={s.y} fontSize="6" letterSpacing="1" fill="#999">0{i + 1}</text>
-              <text x={s.x} y={s.y + 20} fontSize="17" fontWeight="700" fill="#000">{s.title}</text>
+              <text x={s.x} y={s.y + 20} fontSize="17" fontWeight="700" fill="#ffffff">{s.title}</text>
               {s.text.map((t, j) => (
                 <text key={t} x={s.x} y={s.y + 35 + j * 11} fontSize="8" fill="#aaa">{t}</text>
               ))}
@@ -119,17 +119,17 @@ export default function ProcessPath() {
           </g>
         ))}
 
-        <circle className="head" r="6.5" fill="#d7f000" stroke="#000" strokeWidth="1.5" opacity="0" style={{ filter: "drop-shadow(0 0 7px #d7f000)" }} />
+        <circle className="head" r="6.5" fill="#d7f000" stroke="#ffffff" strokeWidth="1.5" opacity="0" style={{ filter: "drop-shadow(0 0 7px #d7f000)" }} />
 
-        <g textAnchor="middle" fill="#000">
-          <text x="704" y="683" fontSize="8" letterSpacing="2" fill="#000">GOT AN IDEA?</text>
+        <g textAnchor="middle" fill="#ffffff">
+          <text x="704" y="683" fontSize="8" letterSpacing="2" fill="#ffffff">GOT AN IDEA?</text>
           <g fontSize="42" fontWeight="600" letterSpacing="-1.5">
             <text x="704" y="728">Let’s turn it into</text>
             <text x="704" y="769">something real.</text>
           </g>
           <a data-magnetic href="#contact">
             <rect x="654" y="796" width="100" height="25" rx="12.5" fill="#d7f000" />
-            <text x="704" y="812" fontSize="10">Start a project</text>
+            <text x="704" y="812" fontSize="10" fill="#000">Start a project</text>
           </a>
         </g>
       </svg>

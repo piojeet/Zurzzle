@@ -77,14 +77,14 @@ export default function CaseStudies() {
   );
 
   return (
-    <section ref={section} className="overflow-clip font-['Geist',sans-serif] antialiased md:px-14 px-4">
+    <section ref={section} className="overflow-clip font-['Geist',sans-serif] antialiased md:px-14 px-4 bg-black text-white">
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&family=Geist+Mono&display=swap" />
 
       <div className="mx-auto flex h-full max-w-[1440px] flex-col py-[clamp(20px,7vh,120px)]">
         <div className="flex shrink-0 items-end justify-between gap-4 pb-[clamp(16px,4vh,40px)] max-sm:flex-col max-sm:items-start">
           <div data-case-heading>
-            <span className="font-['Geist_Mono',monospace] text-xs uppercase tracking-wider inline-flex items-center gap-2 rounded-full bg-overlay py-[7px] pl-2.5 pr-3.5">
-              <span className="size-[9px] rounded-full bg-[#1e1e1e]" />
+            <span className="font-['Geist_Mono',monospace] text-xs uppercase tracking-wider inline-flex items-center gap-2 rounded-full bg-overlay py-[7px] pl-2.5 pr-3.5 border border-[#3A3A39]">
+              <span className="size-[9px] rounded-full bg-[#ffffff]" />
               (06) CASE STUDIES
             </span>
             <h2 className="mt-4 text-[clamp(34px,4.1vw,60px)] font-semibold leading-[72px] tracking-[-.01em] max-sm:leading-[48px]">
@@ -121,13 +121,13 @@ export default function CaseStudies() {
         <div ref={viewport} className="min-h-0 flex-1 pb-6 max-lg:overflow-visible lg:overflow-clip">
           <div ref={grid} className="flex w-max gap-7 motion-safe:h-full max-lg:w-full max-lg:flex-col">
             {cases.map((c) => (
-              <article data-case-card key={c.id} className="flex h-full max-h-[632px] w-[580px] max-w-[82vw] shrink-0 flex-col rounded-3xl bg-[#f3f3f3] p-5 pb-9 max-sm:pb-5 group border border-[#333] max-lg:h-auto max-lg:max-h-none max-lg:w-full max-lg:max-w-none">
+              <article data-case-card key={c.id} className="flex h-full max-h-[632px] w-[580px] max-w-[82vw] shrink-0 flex-col rounded-3xl bg-[#212121] p-5 pb-9 max-sm:pb-5 group border border-[#333] max-lg:h-auto max-lg:max-h-none max-lg:w-full max-lg:max-w-none">
                 <div className="md:h-[400px] h-[180px] min-h-[80px] w-full shrink rounded-xl bg-[#3a3a39] overflow-hidden"><img src={c.image} alt={`${c.title} project preview`} className="object-cover w-full h-full group-hover:scale-105 transition-all duration-300" /></div>
                 <div className="shrink-0 px-4 pt-[clamp(16px,5vh,50px)] max-sm:px-1">
                   <p className="text-xs leading-4">{c.category}</p>
                   <h3 className="mt-[11px] md:text-4xl text-3xl font-semibold leading-[44px]">{c.title}</h3>
                   <p className="mt-[13px] text-lg leading-[23px] text-[#999] max-sm:line-clamp-3 max-sm:text-base">{c.text}</p>
-                  <a data-magnetic href={c.href} className="mt-6 inline-flex h-12 w-[188px] items-center justify-center rounded-full border border-black transition-colors hover:bg-lime hover:border-lime hover:text-black">
+                  <a data-magnetic href={c.href} className="mt-6 inline-flex h-12 w-[188px] items-center justify-center rounded-full border border-[#F5F5F2] transition-colors hover:bg-lime hover:border-lime hover:text-black">
                     View Case Study
                   </a>
                 </div>

@@ -103,7 +103,7 @@ export default function TechStack() {
   );
 
   return (
-    <section ref={section} className="pb-14 md:px-14 px-4 md:pb-32">
+    <section ref={section} className="py-14 md:px-14 px-4 md:py-32">
       <div className="mx-auto max-w-[1440px]">
         <div data-tech-heading className="border-b border-neutral-200 pb-8 text-center md:h-[159px] md:pb-0">
         <p className="inline-flex h-[30px] items-center gap-2 rounded-full bg-overlay pr-3.5 pl-2.5 font-mono text-xs tracking-wider uppercase">

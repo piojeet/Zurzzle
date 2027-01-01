@@ -17,8 +17,10 @@ export default function Home() {
       <HomeHero />
       <WhoWeAre />
       <ServicesSection />
-      <CaseStudies />
+      <div className="bg-black text-white">
+        <CaseStudies />
       <ProcessPath />
+      </div>
       <TechStack />
       <FaqSection />
       <CtaSection />
