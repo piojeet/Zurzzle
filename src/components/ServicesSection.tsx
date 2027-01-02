@@ -18,7 +18,7 @@ type Service = {
 const services: Service[] = [
   {
     title: "Web Development",
-    text: "Fast, responsive websites built to load quickly and grow with your business.",
+    text: "Websites and online stores that load quickly, read clearly and grow with your business.",
     list: [
       "Landing Pages",
       "Business Websites",
@@ -26,51 +26,62 @@ const services: Service[] = [
       "CMS Development",
       "Website Maintenance",
     ],
+    image: "/d73b4a2a87e19ee29021ff1428b8c736baea2ab0.avif"
   },
   {
     title: "Software Development",
-    text: "Custom software shaped around the way your team actually works.",
+    text: "Custom software shaped around the way your team actually works",
     list: [
       "Custom Software",
       "SaaS Products",
-      "API Integration",
-      "Cloud Setup",
-      "Testing & Support",
+      "API development and integration",
+      "Cloud solutions and deployment",
+      "Business dashboards",
+      "Web application development",
     ],
+    image: "/d827a2eec237fafa88cd076c8c56eb710621edc2.avif"
   },
   {
-    title: "Mobile App Development",
-    text: "Smooth mobile apps for Android and iOS, from first screen to store launch.",
+    title: "Digital Marketing",
+    text: "Screens, websites and brands worked out with your users in mind, before the build begins.",
     list: [
-      "iOS Apps",
-      "Android Apps",
-      "Cross-platform Apps",
-      "App Store Launch",
-      "App Maintenance",
+      "SEO optimization & On-page SEO",
+      "Keyword research",
+      "Content writing",
+      "Blog writing",
+      "Social media marketing",
+      "Social media management",
+      "Digital advertising",
+      "Performance tracking",
     ],
+    image: "/35cc06706eaf0413adcfb045cc9d79ef7d690240.avif"
   },
   {
     title: "AI Solutions",
     text: "Practical AI that saves time on repetitive work and helps you decide faster.",
     list: [
-      "AI Chatbots",
-      "Workflow Automation",
-      "Data Insights",
-      "Model Integration",
-      "AI Consulting",
+      "AI integration and automation",
+      "AI agents that carry out routine tasks",
+      "Chatbots that answer questions using your own information ",
+      "AI workflow automation",
+      "AI-powered business process integration",
     ],
+    image: "/14a57c2b00b59e961c137b1c037f3a318db54025.avif"
   },
   {
-    title: "UI/UX Design",
-    text: "Get a UI/UX design inspired by the desires and needs of your users by entrusting its implementation.",
+    title: "Design",
+    text: "Screens, websites and brands worked out with your users in mind, before the build begins.",
     list: [
-      "UX Review",
-      "Product Design",
-      "Rapid UX Protoyping",
-      "Mobile App Design",
-      "Web Design Services",
+      "UI/UX research & design",
+      "Wireframes & prototypes",
+      "Website design & mockups",
+      "Landing pages",
+      "Website redesign",
+      "Mobile-first responsive design",
+      "Logo and branding",
+      "Social media & marketing creatives",
     ],
-    image: "/UIUX.png"
+    image: "/c59894ff85a7f466610462c70eea87cf3e8af52f.avif"
   },
 ];
 
@@ -179,13 +190,12 @@ export default function Services() {
 
         <div data-services-heading className="mb-20 mt-[22px] grid grid-cols-[1fr_400px] items-center gap-[30px] max-[900px]:mb-10 max-[900px]:grid-cols-1">
           <h2 className="text-[clamp(34px,4.1vw,60px)] font-semibold leading-[1.2] tracking-tight">
-            From idea to scale.
+            What we design,
             <br />
-            We master our craft.
+            build and run.
           </h2>
           <p className="text-lg leading-[23px] text-gray">
-            We dive deep into your goals, audience, and challenges to craft a
-            strategy that drives clear direction and impact.
+            Bring us a rough idea, a website that needs rebuilding, or a job your team is tired of doing by hand.
           </p>
         </div>
 

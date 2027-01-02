@@ -43,7 +43,7 @@ export default function HomeHero() {
   );
 
   return (
-    <div ref={hero} className="min-h-screen bg-black md:px-14 px-4 flex items-center pt-[120px] pb-12">
+    <div ref={hero} className="min-h-screen bg-black bg-[radial-gradient(circle,rgba(255,255,255,.09)_1px,transparent_1.5px)] bg-[length:30px_30px] md:px-14 px-4 flex items-center pt-[120px] pb-12">
       <div className="max-w-[1440px] mx-auto h-full w-full flex flex-col-reverse lg:grid lg:grid-cols-2 grid-cols-1 gap-8">
         <div className="flex flex-col justify-center">
           <div data-hero-item className="text-canvas uppercase border border-muted rounded-full py-2 px-4 w-fit mb-6 text-[clamp(12px,1.5vw,16px)]">

@@ -4,6 +4,9 @@ import SmoothScroll from "@/components/SmoothScroll";
 import "./globals.css";
 import Magnetic from "@/components/Magnetic";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import CtaSection from "@/components/CtaSection";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -29,7 +32,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <SmoothScroll />
         <Magnetic />
+        <Navbar />
         {children}
+        <CtaSection />
+        <Footer />
         <WhatsAppButton />
       </body>
     </html>
